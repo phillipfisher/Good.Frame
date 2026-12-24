@@ -3,6 +3,9 @@
 # game first, second game, admin app, relaunch, and removal of the admin app.
 # Run from the folder that holds Good.Frame and Good.Family.
 set -euo pipefail
+# macOS has no timeout command. A stuck simulator must fail the job, not block it.
+limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+step() { echo "== $(date +%T) $*"; }
 group=group.com.phillipfisher.goodgames
 family=com.phillipfisher.goodfamily
 a=com.phillipfisher.goodframe.samplea
@@ -15,30 +18,33 @@ aApp=$(find_app Good.Frame/samples/Good.Frame.SampleA)
 bApp=$(find_app Good.Frame/samples/Good.Frame.SampleB)
 for app in "$familyApp" "$aApp" "$bApp"; do ditto -c -k --keepParent "$app" "$out/$(basename "$app" .app)-simulator.zip"; done
 
-read -r runtime type < <(xcrun simctl list runtimes ios available -j | python3 -c '
-import json, sys
-r = json.load(sys.stdin)["runtimes"][-1]
+read -r runtime type < <(xcrun simctl list runtimes ios available -j | SDK=$(xcrun --sdk iphonesimulator --show-sdk-version) python3 -c '
+import json, os, sys
+runtimes = json.load(sys.stdin)["runtimes"]
+r = next((r for r in runtimes if r["version"].startswith(os.environ["SDK"])), runtimes[-1])
 print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone"][-1])')
+step "$runtime $type"
 sim=$(xcrun simctl create GoodFrameGroup "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
-xcrun simctl bootstatus "$sim" -b
+step boot
+limit 420 xcrun simctl bootstatus "$sim" -b
 
 run() { # bundle id, screenshot name
-  xcrun simctl launch "$sim" "$1"
+  limit 120 xcrun simctl launch "$sim" "$1"
   sleep 15
-  xcrun simctl io "$sim" screenshot "$out/$2.png"
-  xcrun simctl spawn "$sim" launchctl list | grep -q "$1" || { echo "::error::$1 is not running"; exit 1; }
+  limit 120 xcrun simctl io "$sim" screenshot "$out/$2.png"
+  xcrun simctl spawn "$sim" launchctl list | grep "$1" || { echo "::error::$1 is not running"; exit 1; }
 }
 container() { xcrun simctl get_app_container "$sim" "$1" "$group"; }
 query() { sqlite3 "$(find "$(container "$1")" -name family.db)" "$2"; }
 
-xcrun simctl install "$sim" "$aApp"
+limit 120 xcrun simctl install "$sim" "$aApp"
 run "$a" 1-game-first
 first=$(query "$a" "select id from profiles")
 [ -n "$first" ] || { echo "::error::The first game created no player"; exit 1; }
-xcrun simctl install "$sim" "$bApp"
+limit 120 xcrun simctl install "$sim" "$bApp"
 run "$b" 2-second-game
-xcrun simctl install "$sim" "$familyApp"
+limit 120 xcrun simctl install "$sim" "$familyApp"
 run "$family" 3-admin-app
 [ "$(container "$a")" = "$(container "$b")" ] && [ "$(container "$a")" = "$(container "$family")" ] || { echo "::error::The apps have different containers"; exit 1; }
 [ "$(query "$family" "select id from profiles")" = "$first" ] || { echo "::error::The apps do not share one player"; exit 1; }
