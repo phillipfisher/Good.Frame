@@ -18,7 +18,7 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 - 19 automated tests: catalog rules and permanent IDs, save folders and migration, frames, and the contract with the packaged Good.Family.Client.
 - Cross-app scenarios with Sample A, Sample B and Good Family are listed in [Good Family's status](https://github.com/phillipfisher/Good.Family/blob/main/docs/STATUS.md).
 - A new MAUI app that references only the `Good.Frame` package builds, and its trimmed Release build shares players with a Release build of Good Family on an Android emulator.
-- A patched copy of Good Pixel keeps existing progress; see [GOOD-PIXEL.md](GOOD-PIXEL.md).
+- Good Pixel uses Good.Frame on its main branch and keeps existing progress; see [GOOD-PIXEL.md](GOOD-PIXEL.md).
 
 **iOS simulator (iOS 27.2):** three separately installed apps shared one Player through the App Group; the CI job "iOS App Group across three apps" repeats it.
 

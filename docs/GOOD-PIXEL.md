@@ -1,14 +1,6 @@
 # Adding players to Good Pixel
 
-[good-pixel-integration.patch](good-pixel-integration.patch) was made against GoodPixel commit `3163ed1`. GoodPixel itself has not been changed.
-
-```bash
-cd GoodPixel
-git switch -c good-family
-git apply ../Good.Frame/docs/good-pixel-integration.patch
-mkdir -p packages && cp ../Good.Family/artifacts/packages/*.nupkg ../Good.Frame/artifacts/packages/*.nupkg packages/
-git add -f packages
-```
+Good Pixel has used Good.Frame on `main` since commit `8911404` (24 December 2026). This page explains the choices made there; it is also an example for other existing games. The packages are committed in GoodPixel's `packages/` folder until they are published.
 
 ## What it does
 
@@ -21,12 +13,13 @@ git add -f packages
 
 ## Tested
 
-On an Android emulator, debug builds: progress made in the current version was still there after upgrading to the patched one, and a puzzle being painted was saved when the time limit ended the session. The Windows build compiles but was not run. The iOS build was not tried.
+On an Android emulator, with the optimized Release build: progress from version 1.0.2 was still there after upgrading in place, painting continued and was saved, and after installing Good Family the same player and progress appeared in both. Earlier, with a debug build, a puzzle being painted was saved when the time limit ended the session. iOS and Windows compile but were not run here.
 
 ## Decide or finish
 
-1. **Before an iOS device or TestFlight build:** enable the App Group on the app ID and update the provisioning profile, or signing fails.
+1. **Whose progress is it?** Existing progress goes to the default player, which is the first one added in Good Family. To give it to someone else, make a backup in Good Pixel and restore it while playing as them (not tried yet).
 2. **Downloads per player.** Every player downloads official puzzles separately. That is simple and safe, but uses more storage; sharing them needs a split of `StoragePaths`.
 3. **Settings per player.** Theme, sound and similar settings are now personal.
 4. **Badge position.** The player badge sits under the logo on the main page and switches player. Move it if you prefer another place.
-5. **Going back.** An older Good Pixel version does not see the moved folder. Make a backup in the app before testing on a device with real progress.
+5. **MSIX.** Packaged Windows builds cannot open the shared store, so only the unpackaged build works.
+6. **Going back.** An older Good Pixel version does not see the moved folder. Make a backup in the app before testing on a device with real progress.
