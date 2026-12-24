@@ -24,4 +24,4 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 
 ## Not verified
 
-Physical devices, store signing, screen readers, dark mode, large text and landscape.
+Physical devices, store signing, screen readers, large text and landscape.
