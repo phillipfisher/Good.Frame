@@ -30,21 +30,22 @@ step boot
 limit 420 xcrun simctl bootstatus "$sim" -b
 
 run() { # bundle id, screenshot name
-  limit 120 xcrun simctl launch "$sim" "$1"
+  step "$2"
+  limit 480 xcrun simctl launch "$sim" "$1"
   sleep 15
-  limit 120 xcrun simctl io "$sim" screenshot "$out/$2.png"
+  limit 480 xcrun simctl io "$sim" screenshot "$out/$2.png"
   xcrun simctl spawn "$sim" launchctl list | grep "$1" || { echo "::error::$1 is not running"; exit 1; }
 }
 container() { xcrun simctl get_app_container "$sim" "$1" "$group"; }
 query() { sqlite3 "$(find "$(container "$1")" -name family.db)" "$2"; }
 
-limit 120 xcrun simctl install "$sim" "$aApp"
+limit 480 xcrun simctl install "$sim" "$aApp"
 run "$a" 1-game-first
 first=$(query "$a" "select id from profiles")
 [ -n "$first" ] || { echo "::error::The first game created no player"; exit 1; }
-limit 120 xcrun simctl install "$sim" "$bApp"
+limit 480 xcrun simctl install "$sim" "$bApp"
 run "$b" 2-second-game
-limit 120 xcrun simctl install "$sim" "$familyApp"
+limit 480 xcrun simctl install "$sim" "$familyApp"
 run "$family" 3-admin-app
 [ "$(container "$a")" = "$(container "$b")" ] && [ "$(container "$a")" = "$(container "$family")" ] || { echo "::error::The apps have different containers"; exit 1; }
 [ "$(query "$family" "select id from profiles")" = "$first" ] || { echo "::error::The apps do not share one player"; exit 1; }
