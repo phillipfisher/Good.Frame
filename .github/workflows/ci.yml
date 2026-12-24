@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+defaults:
+  run:
+    shell: bash
+
+# Good.Family.Client is not published yet, so every job packs it from the sibling repository at the ref
+# in eng/good-family.ref, into the same relative folder that nuget.config uses locally.
+jobs:
+  tests:
+    name: Tests and Android samples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Good.Frame
+      - run: echo "ref=$(cat Good.Frame/eng/good-family.ref)" >> "$GITHUB_OUTPUT"
+        id: family
+      - uses: actions/checkout@v4
+        with:
+          repository: phillipfisher/Good.Family
+          ref: ${{ steps.family.outputs.ref }}
+          path: Good.Family
+      - uses: ./Good.Frame/.github/actions/setup
+        with:
+          workloads: maui-android
+          global-json: Good.Frame/global.json
+      - run: bash Good.Family/eng/pack.sh
+      - run: dotnet test --project tests/Good.Frame.Tests
+        working-directory: Good.Frame
+      - run: dotnet build samples/Good.Frame.SampleA -f net11.0-android && dotnet build samples/Good.Frame.SampleB -f net11.0-android
+        working-directory: Good.Frame
+
+  windows:
+    name: Package and Windows samples
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Good.Frame
+      - run: echo "ref=$(cat Good.Frame/eng/good-family.ref)" >> "$GITHUB_OUTPUT"
+        id: family
+      - uses: actions/checkout@v4
+        with:
+          repository: phillipfisher/Good.Family
+          ref: ${{ steps.family.outputs.ref }}
+          path: Good.Family
+      - uses: ./Good.Frame/.github/actions/setup
+        with:
+          workloads: maui
+          global-json: Good.Frame/global.json
+      - run: bash Good.Family/eng/pack.sh
+      - run: dotnet pack src/Good.Frame -c Release -o artifacts/packages
+        working-directory: Good.Frame
+      - run: dotnet build samples/Good.Frame.SampleA -f net11.0-windows10.0.19041.0 && dotnet build samples/Good.Frame.SampleB -f net11.0-windows10.0.19041.0
+        working-directory: Good.Frame
+      - uses: actions/upload-artifact@v4
+        with:
+          name: good-packages
+          path: |
+            Good.Frame/artifacts/packages/*.nupkg
+            Good.Family/artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+  ios:
+    name: iOS App Group across three apps
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Good.Frame
+      - run: echo "ref=$(cat Good.Frame/eng/good-family.ref)" >> "$GITHUB_OUTPUT"
+        id: family
+      - uses: actions/checkout@v4
+        with:
+          repository: phillipfisher/Good.Family
+          ref: ${{ steps.family.outputs.ref }}
+          path: Good.Family
+      - uses: ./Good.Frame/.github/actions/setup
+        with:
+          workloads: maui-ios maui-android
+          global-json: Good.Frame/global.json
+      - run: bash Good.Family/eng/pack.sh
+      - name: Build Good Family and both samples
+        run: |
+          P="-f net11.0-ios -c Debug -p:RuntimeIdentifier=iossimulator-arm64"
+          dotnet build Good.Family/src/Good.Family.App $P
+          (cd Good.Frame && dotnet build samples/Good.Frame.SampleA $P && dotnet build samples/Good.Frame.SampleB $P)
+      - run: bash Good.Frame/eng/ios-app-group.sh
+        timeout-minutes: 35
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-apps
+          path: artifacts/ios/*

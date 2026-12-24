@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Exact on purpose: both repositories change the client contract together. -->
+    <GoodFamilyVersion>0.1.0-preview.1</GoodFamilyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Good.Family.Client" Version="[$(GoodFamilyVersion)]" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.20" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+</Project>
