@@ -19,10 +19,10 @@ bApp=$(find_app Good.Frame/samples/Good.Frame.SampleB)
 for app in "$familyApp" "$aApp" "$bApp"; do ditto -c -k --keepParent "$app" "$out/$(basename "$app" .app)-simulator.zip"; done
 
 read -r runtime type < <(xcrun simctl list runtimes ios available -j | SDK=$(xcrun --sdk iphonesimulator --show-sdk-version) python3 -c '
-import json, os, sys
+import json, os, re, sys
 runtimes = json.load(sys.stdin)["runtimes"]
 r = next((r for r in runtimes if r["version"].startswith(os.environ["SDK"])), runtimes[-1])
-print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone"][-1])')
+print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])][-1])')
 step "$runtime $type"
 sim=$(xcrun simctl create GoodFrameGroup "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
