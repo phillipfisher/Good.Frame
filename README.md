@@ -17,4 +17,17 @@ Good.Frame standardizes the reusable application shell, common UI conventions, f
 
 ## Status
 
-Initial specifications and machine-readable catalog. No framework packages, app builds or device validations have been completed. Implement the first production-quality vertical slice alongside Good.Family; do not change existing production games or publish packages during setup.
+Preview, version 0.1.0-preview.1. The library, two sample games and tests exist; nothing is published. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
+
+- [Quick start for a game](docs/QUICKSTART.md)
+- [Adding players to Good Pixel](docs/GOOD-PIXEL.md)
+
+## Build
+
+Check out Good.Family next to this repository.
+
+```bash
+bash ../Good.Family/eng/pack.sh                  # the client packages this repository uses
+dotnet test --project tests/Good.Frame.Tests
+bash eng/pack.sh                                 # Good.Frame into artifacts/packages
+```
