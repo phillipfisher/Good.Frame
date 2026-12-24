@@ -18,11 +18,20 @@ aApp=$(find_app Good.Frame/samples/Good.Frame.SampleA)
 bApp=$(find_app Good.Frame/samples/Good.Frame.SampleB)
 for app in "$familyApp" "$aApp" "$bApp"; do ditto -c -k --keepParent "$app" "$out/$(basename "$app" .app)-simulator.zip"; done
 
-read -r runtime type < <(xcrun simctl list runtimes ios available -j | SDK=$(xcrun --sdk iphonesimulator --show-sdk-version) python3 -c '
-import json, os, re, sys
-runtimes = json.load(sys.stdin)["runtimes"]
-r = next((r for r in runtimes if r["version"].startswith(os.environ["SDK"])), runtimes[-1])
-print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])][-1])')
+xcrun simctl list runtimes ios available -j >/dev/null # The first call can answer before every device type is known.
+read -r runtime type < <(SDK=$(xcrun --sdk iphonesimulator --show-sdk-version) python3 -c '
+import json, os, re, subprocess, sys, time
+for attempt in range(12):
+    runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "ios", "available", "-j"]))["runtimes"]
+    runtimes.sort(key=lambda r: not r["version"].startswith(os.environ["SDK"]))
+    for r in runtimes[:1]:
+        phones = [(int(m[1]), d["identifier"]) for d in r["supportedDeviceTypes"] if (m := re.fullmatch(r"iPhone (\d+)e?( Pro| Pro Max| Plus)?", d["name"]))]
+        if phones:
+            print(r["identifier"], max(phones)[1])
+            sys.exit()
+        print(r["identifier"], "lists only", [d["name"] for d in r["supportedDeviceTypes"]], file=sys.stderr)
+    time.sleep(10)
+sys.exit("No regular iPhone simulator is available.")')
 step "$runtime $type"
 sim=$(xcrun simctl create GoodFrameGroup "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
