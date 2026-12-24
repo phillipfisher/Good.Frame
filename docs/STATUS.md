@@ -5,7 +5,7 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 | Phase | State |
 |---|---|
 | 1 Scaffold and contract | Done |
-| 2 Cross-app slice | Done on Android emulator and Windows with development signing. iOS: see below |
+| 2 Cross-app slice | Done on Android emulator and Windows with development signing. Done on the iOS simulator |
 | 3 Profile shell and frames | Done |
 | 4 Access and catalog | Done |
 | 5 Session lifecycle and limits | Done |
@@ -20,7 +20,7 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 - A new MAUI app that references only the `Good.Frame` package builds, and its trimmed Release build shares players with a Release build of Good Family on an Android emulator.
 - A patched copy of Good Pixel keeps existing progress; see [GOOD-PIXEL.md](GOOD-PIXEL.md).
 
-**iOS:** result pending. See the iOS job in CI.
+**iOS simulator (iOS 27.2):** three separately installed apps shared one Player through the App Group; the CI job "iOS App Group across three apps" repeats it.
 
 ## Not verified
 
