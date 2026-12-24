@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Frame.Samples.SampleMenuPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:frame="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+    xmlns:views="clr-namespace:Good.Family.Client.Views;assembly=Good.Family.Client"
+    BackgroundColor="{DynamicResource FamilyBackground}"
+    NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid>
+        <VerticalStackLayout Padding="24" MaximumWidthRequest="480" Spacing="18">
+            <frame:PlayerBadge x:Name="Badge" />
+            <Label x:Name="TitleLabel" Style="{StaticResource FamilyTitle}" />
+            <Label x:Name="TapsLabel" AutomationId="taps" Style="{StaticResource FamilyBody}" />
+            <Label x:Name="TimeLabel" AutomationId="time" Style="{StaticResource FamilyNote}" />
+            <Button AutomationId="tap" Clicked="OnTap" Style="{StaticResource FamilyPrimary}" Text="Tap" />
+            <Button AutomationId="frames" Clicked="OnFrames" Style="{StaticResource FamilySecondary}" Text="Avatar frames" />
+        </VerticalStackLayout>
+        <frame:FamilyNotices />
+    </Grid>
+</ContentPage>

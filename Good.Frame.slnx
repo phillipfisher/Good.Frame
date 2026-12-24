@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Frame/Good.Frame.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Good.Frame.SampleA/Good.Frame.SampleA.csproj" />
+    <Project Path="samples/Good.Frame.SampleB/Good.Frame.SampleB.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Frame.Tests/Good.Frame.Tests.csproj" />
+  </Folder>
+</Solution>

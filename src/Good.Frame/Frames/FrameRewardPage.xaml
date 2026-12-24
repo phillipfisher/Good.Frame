@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Frame.Frames.FrameRewardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views;assembly=Good.Family.Client"
+    BackgroundColor="{DynamicResource FamilyBackground}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="28" MaximumWidthRequest="420" Spacing="18" VerticalOptions="Center">
+            <Label x:Name="TitleLabel" Style="{StaticResource FamilyTitle}" FontSize="24" />
+            <views:AvatarView x:Name="Preview" HorizontalOptions="Center" Size="180" />
+            <Label x:Name="NameLabel" Style="{StaticResource FamilyBody}" />
+            <Button x:Name="EquipButton" AutomationId="equip-frame" Style="{StaticResource FamilyPrimary}" />
+            <Button x:Name="LaterButton" AutomationId="maybe-later" Style="{StaticResource FamilySecondary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

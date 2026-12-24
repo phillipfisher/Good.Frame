@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Sample.props" />
+  <PropertyGroup>
+    <ApplicationTitle>Sample A</ApplicationTitle>
+    <ApplicationId>com.phillipfisher.goodframe.samplea</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#5B3FA8" />
+    <MauiSplashScreen Include="Resources\AppIcon\appicon.svg" Color="#5B3FA8" BaseSize="128,128" />
+    <MauiImage Include="Resources\Images\*.svg" BaseSize="256,256" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms\iOS\Resources\PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+  </ItemGroup>
+  <Import Project="..\Sample.targets" />
+</Project>
