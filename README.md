@@ -17,7 +17,7 @@ Good.Frame standardizes the reusable application shell, common UI conventions, f
 
 ## Status
 
-Preview, version 0.1.0-preview.1. The library, two sample games and tests exist; nothing is published. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
+Source preview, version 0.1.0-preview.2 (updated Good.Family catalog dependency; not released). The library, two sample games and tests exist; nothing is published. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
 
 - [Quick start for a game](docs/QUICKSTART.md)
 - [Adding players to Good Pixel](docs/GOOD-PIXEL.md)

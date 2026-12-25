@@ -25,8 +25,12 @@ public class CatalogTests
         Assert.Equal(["good-pixel"], Load().Games.Where(g => g.Status == GameStatus.Released).Select(g => g.Id));
 
     [Fact]
-    public void Snapshot_bundled_in_the_family_package_is_not_newer_than_the_source() =>
-        Assert.InRange(CatalogParser.Bundled().Revision, 1, Load().Revision);
+    public void Snapshot_bundled_in_the_family_package_is_not_newer_than_the_source()
+    {
+        var bundled = CatalogParser.Bundled();
+        Assert.InRange(bundled.Revision, 2, Load().Revision);
+        Assert.Contains(bundled.Games, game => game is { Id: "good-draw", Status: GameStatus.Planned });
+    }
 
     [Fact]
     public void Schema_and_parser_agree_on_the_essentials()
