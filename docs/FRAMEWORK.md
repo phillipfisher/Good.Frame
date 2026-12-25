@@ -4,7 +4,7 @@
 
 Good Games is a portfolio of entirely free, ad-free, family-friendly casual games. No in-app purchases, predatory mechanics, subscriptions, analytics or accounts. Offline gameplay whenever possible; cross-platform wherever practical. Good.Frame provides the shared foundation rather than forcing games into one UI, engine or repository. Good Family is optional standalone app alongside the games.
 
-Initial roster: Good Pixel (color by number), Good Gulp (hole/object collection), Good Sort (sorting puzzles), Good Match (matching puzzles), Good Stack (stacking puzzles), Good Merge (merging puzzles), Good Puzzles (multiple related puzzle types starting with magic squares and jigsaw puzzles). See official catalog. Status values are deliberate; planned games are not fictitious live releases or store links.
+Official roster: Good Pixel (color by number), Good Gulp (hole/object collection), Good Sort (sorting puzzles), Good Match (matching puzzles), Good Stack (stacking puzzles), Good Merge (merging puzzles), Good Puzzles (multiple related puzzle types starting with magic squares and jigsaw puzzles), Good Draw (creative drawing activities). See official catalog. Status values are deliberate; planned games are not fictitious live releases or store links.
 
 ## Technology
 
