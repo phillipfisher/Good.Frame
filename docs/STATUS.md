@@ -1,6 +1,6 @@
 # Implementation status
 
-Source version 0.1.0-preview.2, 24 December 2026. Nothing is published; device and build evidence below predates the catalog dependency update.
+Source version 0.1.0-preview.3, 24 December 2026. Nothing is published.
 
 | Phase | State |
 |---|---|
@@ -14,6 +14,8 @@ Source version 0.1.0-preview.2, 24 December 2026. Nothing is published; device a
 | 8 Production validation | Open |
 
 ## Evidence
+
+**Prevent In-Game Deletes, 24 Dec 2026:** pins Good.Family 0.1.0-preview.3 at `315760b`, which adds the per-player setting and `FamilyDeleteGuard`. The samples have a reset button that uses it. That flow was tested on an Android emulator with Sample A and Good Family: no protection, no Family PIN, wrong and right PIN, asking again, cancelling, and a player archived behind the prompt. The prompt has not been run on iOS or Windows.
 
 **Offline catalog dependency, 24 Dec 2026:** Good Family source version 0.1.0-preview.2 embeds the owner-approved catalog revision 2 including planned Good Draw. The exact `GoodFamilyVersion` and CI `eng/good-family.ref` now point to that revision at `3c903224d5af813a7965bfe34b3218203be2464a`; Good.Frame source version is 0.1.0-preview.2 to keep existing package identity immutable. Schema, catalog sync and ID checks passed in Good Family; .NET/package/device tests require CI or a suitable SDK. No packages published or app release initiated.
 

@@ -1,4 +1,5 @@
 using Good.Family.Client;
+using Good.Family.Client.Views;
 using Good.Frame.Frames;
 
 namespace Good.Frame.Samples;
@@ -7,6 +8,7 @@ public partial class SampleMenuPage : ContentPage
 {
     private readonly SampleGame _game;
     private readonly FamilyClient _family = IPlatformApplication.Current!.Services.GetRequiredService<FamilyClient>();
+    private readonly FamilyDeleteGuard _deleteGuard = IPlatformApplication.Current!.Services.GetRequiredService<FamilyDeleteGuard>();
 
     public SampleMenuPage(SampleGame game)
     {
@@ -26,6 +28,17 @@ public partial class SampleMenuPage : ContentPage
         var left = _family.CurrentProfile?.Remaining;
         TimeLabel.Text = $"{_family.Mode}: {(left is { } t ? $"{(int)t.TotalSeconds} seconds left" : "no limit")}";
         Badge.AvatarFrame = _game.EquippedFrame;
+    }
+
+    private async void OnReset(object? sender, EventArgs e)
+    {
+        // Always ask first; the guard returns at once for a player without Prevent In-Game Deletes.
+        if (await _deleteGuard.AllowAsync(this, "Reset taps")
+            && await DisplayAlertAsync("Reset taps?", "This can't be undone.", "Reset", "Cancel"))
+        {
+            await _game.ResetTapsAsync();
+            Show();
+        }
     }
 
     private async void OnTap(object? sender, EventArgs e)

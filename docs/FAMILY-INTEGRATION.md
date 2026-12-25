@@ -17,6 +17,8 @@ A typical host sequence:
 4. On switch, settings/lifecycle change, lock or expiry, request safe save/end then navigate. Reconcile profile revision at launch/resume and during foreground checkpoints. Do not continue expired session on save failure; preserve recovery.
 5. For Family PIN extensions, client handles valid PIN and scoped temporary grants only. Game block and profile PIN remain enforceable. Good Family alone manages permanent policy and identities; offer CTA to open/install Good Family on applicable screens without making it mandatory for ordinary play.
 
+6. Before any player action that deletes, resets or replaces progress, call `FamilyDeleteGuard.AllowAsync` and go on only when it returns true. Keep the controls visible for protected players. Follow [Prevent In-Game Deletes](https://github.com/phillipfisher/Good.Family/blob/main/docs/DELETE-PROTECTION.md).
+
 ## Game data ownership
 
 Key saves/settings/achievements/frames by globally unique shared GUID rather than names, avatars or list position. No shared game save path. Keep local data on shared profile archive/deletion, block, expiry, app reinstall or lost family store; only explicit game-owned deletion is allowed. Same ID restored reconnects saves. Never auto-create identity from stale game save. Android standalone migration automatically associates prior save with default family Player through safe idempotent host callback. Never overwrite a nonempty target without a recoverable conflict path. Keep local standalone mapping compatible with absence/uninstall and reinstallation; test all cases. Good Family does not know or care what games are installed.

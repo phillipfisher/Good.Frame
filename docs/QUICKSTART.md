@@ -53,7 +53,26 @@ The shell shows the picker, PIN and time screens and creates `CreateMainPage` on
 
 Optional controls in `Good.Frame.Controls`: `PlayerBadge` for the main menu (shows the player, tapping it switches) and `FamilyNotices` for game pages (a low-time banner instead of a dialog). Avatar frames are in `Good.Frame.Frames`.
 
-## 4. Platforms
+## 4. Ask before deleting progress
+
+A parent can switch on Prevent In-Game Deletes for a player. Every game must put one call before each action that deletes, resets or replaces progress, and must keep those buttons visible. `UseGoodFrame` registers the guard:
+
+```csharp
+public sealed class MainPage(FamilyDeleteGuard deleteGuard) : ContentPage // Good.Family.Client.Views
+{
+    private async void OnReset(object? sender, EventArgs e)
+    {
+        if (await deleteGuard.AllowAsync(this, "Reset level 12") && await ConfirmAsync())
+        {
+            /* reset */
+        }
+    }
+}
+```
+
+It returns true at once for other players and asks for the Family PIN otherwise. What to protect and what to test: [Good Family's guide](https://github.com/phillipfisher/Good.Family/blob/main/docs/DELETE-PROTECTION.md).
+
+## 5. Platforms
 
 - **Android:** the package adds its permission and visibility entries to the manifest. Sign every game and Good Family with the same key.
 - **iOS:** add the App Group `group.com.phillipfisher.goodgames` to `Entitlements.plist`, set `CodesignEntitlements`, enable the group on the app ID in the Apple developer portal and renew the provisioning profile. Without it the game shows an error instead of players.

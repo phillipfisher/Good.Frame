@@ -17,7 +17,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GoodFrameLibTfm>net11.0</GoodFrameLibTfm>
     <!-- The Good.Family.Client version is pinned in Directory.Packages.props. -->
-    <Version>0.1.0-preview.2</Version>
+    <Version>0.1.0-preview.3</Version>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 </Project>

@@ -1,4 +1,5 @@
 using Good.Family.Client;
+using Good.Family.Client.Views;
 using Good.Family.Core;
 using Good.Family.Storage;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,7 @@ public class RegistrationTests
         Assert.Same(services.GetRequiredService<Game>(), services.GetRequiredService<IGameProfileHost>());
         Assert.Contains(builder.Services, d => d.ServiceType == typeof(FamilyClient));
         Assert.Contains(builder.Services, d => d.ServiceType == typeof(GoodFrameShell));
+        Assert.Contains(builder.Services, d => d.ServiceType == typeof(FamilyDeleteGuard)); // Games inject it before every delete.
     }
 
     [Theory]
@@ -39,6 +41,7 @@ public class RegistrationTests
                 await client.InitializeAsync(ct);
                 Assert.Equal(FamilyClientState.Playing, client.State);
                 Assert.Equal(client.CurrentProfile!.Id, game.Loaded);
+                Assert.Equal(DeleteOutcome.Allowed, (await client.RequestDeleteAsync(ct)).Outcome);
                 Assert.True(await client.SwitchPlayerAsync(ct));
                 Assert.Null(game.Loaded);
             }

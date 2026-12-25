@@ -10,6 +10,7 @@ Good Pixel has used Good.Frame on `main` since commit `8911404` (24 December 202
 - When a session ends, the open puzzle is saved first. If that fails, the session stays open and offers a retry.
 - The shared screens use Good Pixel's colors, and the main page shows a player badge.
 - The iOS App Group entitlement is added.
+- Restart, Delete, Clear completed artwork and Start over ask `FamilyDeleteGuard` first (`Services/DeleteProtection.cs`), with packages 0.1.0-preview.3.
 
 ## Tested
 

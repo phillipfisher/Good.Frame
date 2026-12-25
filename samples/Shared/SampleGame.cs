@@ -82,6 +82,12 @@ public sealed class SampleGame : IGoodGame
         return true;
     }
 
+    public Task ResetTapsAsync()
+    {
+        Taps = 0;
+        return SaveAsync(_player!.Value, CancellationToken.None);
+    }
+
     public Task EquipAsync(string? frameId)
     {
         Frames = Frames.Equip(frameId);
