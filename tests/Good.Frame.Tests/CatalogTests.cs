@@ -28,7 +28,9 @@ public class CatalogTests
     public void Snapshot_bundled_in_the_family_package_is_not_newer_than_the_source()
     {
         var bundled = CatalogParser.Bundled();
-        Assert.InRange(bundled.Revision, 2, Load().Revision);
+        Assert.InRange(bundled.Revision, 3, Load().Revision);
+        Assert.Contains(bundled.Games, game => game is { Id: "good-puzzles", Status: GameStatus.Planned, Description: "Sliding picture and numbered puzzles, and traditional jigsaw puzzles." });
+        Assert.Contains(Load().Games, game => game is { Id: "good-puzzles", Status: GameStatus.Planned, Description: "Sliding picture and numbered puzzles, and traditional jigsaw puzzles." });
         Assert.Contains(bundled.Games, game => game is { Id: "good-draw", Status: GameStatus.Planned });
     }
 

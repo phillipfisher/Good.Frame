@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- Exact on purpose: both repositories change the client contract together. -->
-    <GoodFamilyVersion>0.1.0-preview.3</GoodFamilyVersion>
+    <GoodFamilyVersion>0.1.0-preview.4</GoodFamilyVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Good.Family.Client" Version="[$(GoodFamilyVersion)]" />

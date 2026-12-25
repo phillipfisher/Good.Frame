@@ -1,6 +1,6 @@
 # Implementation status
 
-Source version 0.1.0-preview.3, 24 December 2026. Nothing is published.
+Source version 0.1.0-preview.4, 25 December 2026. Nothing is published.
 
 | Phase | State |
 |---|---|
@@ -14,6 +14,8 @@ Source version 0.1.0-preview.3, 24 December 2026. Nothing is published.
 | 8 Production validation | Open |
 
 ## Evidence
+
+**Catalog revision 3 and coordinated package pin, 25 Dec 2026:** Good Puzzles is sliding picture/number puzzles and traditional jigsaw puzzles. Stable ID and planned status unchanged. Good Family embeds the revision 3 catalog at source version 0.1.0-preview.4 (commit `d45deec868ee999091c69a3e3fbc90184ba8603e`); Good.Frame advances to preview.4 and pins that exact Client version and source. The existing preview.3 delete guard and registration are retained unchanged. Catalog schema, permanent IDs and Family sync checks passed. Added regression assertions; .NET package/build tests and device checks for preview.4 require CI (no local SDK). Prior device evidence is for earlier versions. No packages or app release initiated.
 
 **Prevent In-Game Deletes, 24 Dec 2026:** pins Good.Family 0.1.0-preview.3 at `315760b`, which adds the per-player setting and `FamilyDeleteGuard`. The samples have a reset button that uses it. That flow was tested on an Android emulator with Sample A and Good Family: no protection, no Family PIN, wrong and right PIN, asking again, cancelling, and a player archived behind the prompt. The prompt has not been run on iOS or Windows.
 
